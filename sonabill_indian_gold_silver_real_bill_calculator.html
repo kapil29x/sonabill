@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonaBill — Gold &amp; Silver Jewelry Bill Calculator India (Live 24K/22K Rate + 3% GST)</title>
+  <meta name="description" content="Calculate your exact Indian gold and silver jewelry bill with live 24K, 22K, 18K gold and silver rates, making charges, 3% GST (1.5% CGST + 1.5% SGST), and old gold exchange value." />
+  <meta name="keywords" content="gold rate today, silver rate today, gold jewelry bill calculator india, 22k gold price calculator, making charges calculator, 3% gst on gold, old gold exchange calculator, HUID hallmark" />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SonaBill — Gold &amp; Silver Jewelry Bill Calculator India (Live Rates + 3% GST)" />
+  <meta property="og:description" content="Live 24K/22K Gold &amp; Silver rates in INR with instant making charges, 3% GST breakdown, and old gold exchange calculator." />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Theme Variables
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF8F3;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --border: #E8E1D3;
+      --border-strong: #D5CAB6;
+
+      --text-primary: #141B29;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      /* Rich Gold Palette */
+      --gold-900: #78350F;
+      --gold-700: #B45309;
+      --gold-600: #D97706;
+      --gold-500: #EAB308;
+      --gold-100: #FEF7E0;
+      --gold-border: #F5D78E;
+      --gold-gradient: linear-gradient(135deg, #B45309 0%, #D97706 50%, #EAB308 100%);
+      --accent-ring: rgba(217, 119, 6, 0.22);
+
+      /* Charcoal / Slate Accent */
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+
+      /* Status Colors */
+      --live-bg: #ECFDF5;
+      --live-text: #047857;
+      --live-border: #A7F3D0;
+      --live-dot: #10B981;
+
+      --offline-bg: #FFFBEB;
+      --offline-text: #B45309;
+      --offline-border: #FDE68A;
+
+      --whatsapp: #16A34A;
+      --whatsapp-hover: #15803D;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 6px rgba(20, 27, 41, 0.04);
+      --shadow-md: 0 10px 28px rgba(20, 27, 41, 0.07);
+    }
+
+    /* Silver Theme Override when Silver 999/925 is selected */
+    body.theme-silver {
+      --gold-900: #1E293B;
+      --gold-700: #334155;
+      --gold-600: #475569;
+      --gold-100: #F1F5F9;
+      --gold-border: #CBD5E1;
+      --gold-gradient: linear-gradient(135deg, #334155 0%, #475569 55%, #64748B 100%);
+      --accent-ring: rgba(71, 85, 105, 0.2);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       Header & Status Bar
+       ========================================================================== */
+    .site-header {
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 18px 0;
+      border-bottom: 3px solid #D97706;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .header-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .status-badge.live {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .status-badge.offline {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .status-badge.live .status-dot {
+      background: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-green 1.8s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-refresh:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .spin {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       Live Rate Strip
+       ========================================================================== */
+    .rate-strip-wrap {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .rate-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .rate-strip {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .rate-tile {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rate-tile-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .rate-tile-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rate-tile-sub {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Main Layout & Tabs
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 24px 0 52px;
+    }
+
+    .tabs-bar {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--slate-900);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .calc-grid {
+        grid-template-columns: 1.18fr 0.85fr;
+        gap: 24px;
+      }
+      .sticky-card {
+        position: sticky;
+        top: 20px;
+      }
+    }
+
+    /* ==========================================================================
+       Cards & Form Controls
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 26px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .label-row .section-label {
+      margin-bottom: 0;
+    }
+
+    .reset-link {
+      border: none;
+      background: none;
+      color: var(--gold-700);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .reset-link:hover {
+      color: var(--gold-900);
+    }
+
+    /* Purity Pills */
+    .purity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .purity-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .purity-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .purity-pill:hover {
+      border-color: var(--gold-600);
+      background: var(--bg-card);
+    }
+
+    .purity-pill.active {
+      background: var(--gold-100);
+      border-color: var(--gold-600);
+      box-shadow: 0 0 0 2px var(--accent-ring);
+    }
+
+    .purity-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .purity-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .purity-pill.active .purity-name,
+    .purity-pill.active .purity-sub {
+      color: var(--gold-900);
+    }
+
+    /* Inputs */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .input-prefix,
+    .input-suffix {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    .input-prefix { left: 13px; }
+    .input-suffix { right: 13px; }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input.has-prefix { padding-left: 28px; }
+    input.has-suffix { padding-right: 52px; }
+
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--gold-600);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .per-gram-pill {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Quick-Select Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--gold-600);
+      color: var(--gold-900);
+      background: var(--gold-100);
+    }
+
+    /* Segmented Toggle */
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: var(--gold-900);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .toggle-label-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .toggle-label-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--gold-600);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* ==========================================================================
+       Receipt / Breakdown Card
+       ========================================================================== */
+    .receipt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold-600);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.2s;
+    }
+
+    @media (min-width: 640px) {
+      .receipt-card {
+        padding: 26px;
+      }
+    }
+
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-strong);
+      margin-bottom: 14px;
+    }
+
+    .receipt-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .receipt-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-900);
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 0.9rem;
+    }
+
+    .bill-line-label {
+      color: var(--text-secondary);
+    }
+
+    .bill-line-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .bill-line-val {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .bill-divider {
+      border: none;
+      border-top: 1px dashed var(--border-strong);
+      margin: 10px 0;
+    }
+
+    .bill-total-box {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin: 14px 0;
+    }
+
+    .bill-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bill-total-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-900);
+    }
+
+    .bill-total-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .effective-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-900);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .net-exchange-box {
+      background: var(--live-bg);
+      border: 1px solid var(--live-border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-top: 12px;
+    }
+
+    .net-exchange-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--live-text);
+    }
+
+    .net-exchange-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Action Buttons */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* ==========================================================================
+       SEO FAQ Accordion
+       ========================================================================== */
+    .section-block {
+      margin-top: 36px;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Footer & Toast
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 22px 0;
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" fill="#FEF3C7" stroke="#78350F" stroke-width="1.5"/>
+            <text x="12" y="15.8" text-anchor="middle" fill="#78350F" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">₹</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SonaBill</h1>
+          <p class="brand-subtitle">Indian Gold &amp; Silver Jewelry Real Bill Calculator</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="status-badge offline" id="statusBadge" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Fetching Live Rates...</span>
+        </div>
+        <button type="button" class="btn-refresh" id="btnRefreshRates" title="Fetch latest international spot &amp; INR rates">
+          <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span>Refresh Live Rates</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Live Rate Strip -->
+  <div class="rate-strip-wrap">
+    <div class="container">
+      <div class="rate-strip tabular">
+        <div class="rate-tile">
+          <span class="rate-tile-label">Gold 24K (10g)</span>
+          <span class="rate-tile-val" id="stripGold24">₹1,27,530</span>
+          <span class="rate-tile-sub">99.9% Pure</span>
+        </div>
+        <div class="rate-tile">
+          <span class="rate-tile-label">Gold 22K (10g)</span>
+          <span class="rate-tile-val" id="stripGold22">₹1,16,900</span>
+          <span class="rate-tile-sub">91.6% Hallmark</span>
+        </div>
+        <div class="rate-tile">
+          <span class="rate-tile-label">Gold 18K (10g)</span>
+          <span class="rate-tile-val" id="stripGold18">₹95,650</span>
+          <span class="rate-tile-sub">75.0% Jewelry</span>
+        </div>
+        <div class="rate-tile">
+          <span class="rate-tile-label">Silver 999 (10g)</span>
+          <span class="rate-tile-val" id="stripSilver999">₹1,650</span>
+          <span class="rate-tile-sub">Fine Silver</span>
+        </div>
+        <div class="rate-tile">
+          <span class="rate-tile-label">USD / INR</span>
+          <span class="rate-tile-val" id="stripUsdInr">₹85.00</span>
+          <span class="rate-tile-sub">Live FX Rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Tabs -->
+    <div class="tabs-bar" role="tablist" aria-label="Calculator Mode">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="new-bill">New Jewelry Bill</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="old-exchange">Old Gold Exchange</button>
+    </div>
+
+    <!-- ======================================================================
+         TAB 1: NEW JEWELRY BILL CALCULATOR
+         ====================================================================== -->
+    <section id="tab-new-bill" class="tab-panel active">
+      <div class="calc-grid">
+        <!-- Left: Inputs -->
+        <div class="card">
+          <!-- Metal & Purity Selector -->
+          <div class="form-group">
+            <span class="section-label">1. Select Metal &amp; Purity</span>
+            <div class="purity-grid">
+              <button type="button" class="purity-pill active" data-id="gold22">
+                <span class="purity-name">Gold 22K</span>
+                <span class="purity-sub">91.6% Hallmark</span>
+              </button>
+              <button type="button" class="purity-pill" data-id="gold24">
+                <span class="purity-name">Gold 24K</span>
+                <span class="purity-sub">99.9% Pure</span>
+              </button>
+              <button type="button" class="purity-pill" data-id="gold18">
+                <span class="purity-name">Gold 18K</span>
+                <span class="purity-sub">75.0% Jewelry</span>
+              </button>
+              <button type="button" class="purity-pill" data-id="silver999">
+                <span class="purity-name">Silver 999</span>
+                <span class="purity-sub">Fine Silver</span>
+              </button>
+              <button type="button" class="purity-pill" data-id="silver925">
+                <span class="purity-name">Silver 925</span>
+                <span class="purity-sub">Sterling</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rate per 10g -->
+          <div class="form-group">
+            <div class="label-row">
+              <label class="section-label" for="rate10g">2. Rate per 10g (₹)</label>
+              <button type="button" class="reset-link hidden" id="btnResetRate">Edited manually • Reset to Live</button>
+            </div>
+            <div class="input-row">
+              <div class="input-wrap">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="rate10g" class="has-prefix" value="116900" min="0" step="10" inputmode="decimal" />
+              </div>
+              <div class="per-gram-pill tabular" id="ratePerGramDisplay">₹11,690 / g</div>
+            </div>
+          </div>
+
+          <!-- Weight -->
+          <div class="form-group">
+            <label class="section-label" for="weightGrams">3. Jewelry Weight (grams)</label>
+            <div class="input-wrap">
+              <input type="number" id="weightGrams" class="has-suffix" value="10" min="0" step="0.01" inputmode="decimal" />
+              <span class="input-suffix">grams</span>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-weight="1">1g</button>
+              <button type="button" class="chip-btn" data-weight="5">5g</button>
+              <button type="button" class="chip-btn" data-weight="8">8g (1 Pavan)</button>
+              <button type="button" class="chip-btn" data-weight="10">10g</button>
+              <button type="button" class="chip-btn" data-weight="11.66">11.66g (1 Tola)</button>
+            </div>
+          </div>
+
+          <!-- Making Charges -->
+          <div class="form-group">
+            <label class="section-label" for="makingValue">4. Making Charges</label>
+            <div class="seg-control" id="makingModeControl">
+              <button type="button" class="seg-btn active" data-mode="percent">Percentage (%)</button>
+              <button type="button" class="seg-btn" data-mode="perGram">Flat ₹ / gram</button>
+            </div>
+            <div class="input-wrap">
+              <span class="input-prefix hidden" id="makingPrefix">₹</span>
+              <input type="number" id="makingValue" class="has-suffix" value="12" min="0" step="0.5" inputmode="decimal" />
+              <span class="input-suffix" id="makingSuffix">%</span>
+            </div>
+          </div>
+
+          <!-- Optional Stone / Wastage / Hallmarking -->
+          <div class="form-group">
+            <label class="section-label" for="extraCharges">5. Stone / Wastage / Hallmarking Charges (₹ — Optional)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="extraCharges" class="has-prefix" value="0" min="0" step="50" inputmode="decimal" />
+            </div>
+          </div>
+
+          <!-- GST Breakdown Toggle -->
+          <div class="form-group">
+            <label class="toggle-row" for="gstSplitToggle">
+              <div>
+                <div class="toggle-label-title">Show CGST + SGST Breakdown</div>
+                <div class="toggle-label-sub">Display 3% GST split as 1.5% CGST + 1.5% SGST</div>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="gstSplitToggle" checked />
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right: Final Bill Breakdown Receipt -->
+        <div class="receipt-card sticky-card">
+          <div class="receipt-header">
+            <h2 class="receipt-title">Final Bill Breakdown</h2>
+            <span class="receipt-meta" id="receiptMetalBadge">Gold 22K · 10g</span>
+          </div>
+
+          <div class="bill-line">
+            <span class="bill-line-label">
+              Base Metal Value
+              <span class="bill-line-sub tabular" id="metalValueSub">10g × ₹11,690/g</span>
+            </span>
+            <span class="bill-line-val tabular" id="outMetalValue">₹1,16,900</span>
+          </div>
+
+          <div class="bill-line">
+            <span class="bill-line-label">
+              Making Charges
+              <span class="bill-line-sub tabular" id="makingSub">12% of metal value</span>
+            </span>
+            <span class="bill-line-val tabular" id="outMakingValue">₹14,028</span>
+          </div>
+
+          <div class="bill-line hidden" id="extraRow">
+            <span class="bill-line-label">Stone / Extra Charges</span>
+            <span class="bill-line-val tabular" id="outExtraValue">₹0</span>
+          </div>
+
+          <hr class="bill-divider" />
+
+          <div class="bill-line">
+            <span class="bill-line-label">Subtotal (Taxable)</span>
+            <span class="bill-line-val tabular" id="outSubtotal">₹1,30,928</span>
+          </div>
+
+          <div class="bill-line">
+            <span class="bill-line-label">
+              GST (3%)
+              <span class="bill-line-sub tabular" id="gstSplitSub">1.5% CGST (₹1,964) + 1.5% SGST (₹1,964)</span>
+            </span>
+            <span class="bill-line-val tabular" id="outGstValue">₹3,928</span>
+          </div>
+
+          <div class="bill-total-box">
+            <div class="bill-total-row">
+              <span class="bill-total-label">Grand Total Payable</span>
+              <span class="bill-total-amount tabular" id="outGrandTotal">₹1,34,856</span>
+            </div>
+            <div class="effective-pill tabular" id="outEffectiveRate">Effective Rate: ₹13,486 / gram</div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="actions-grid">
+            <button type="button" class="btn btn-whatsapp" id="btnWhatsappBill">
+              Share Bill on WhatsApp
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnCopyBill">
+              Copy Bill Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: OLD GOLD EXCHANGE CALCULATOR
+         ====================================================================== -->
+    <section id="tab-old-exchange" class="tab-panel">
+      <div class="calc-grid">
+        <!-- Left: Old Gold Inputs -->
+        <div class="card">
+          <div class="form-group">
+            <label class="section-label" for="oldWeight">1. Old Jewelry Weight (grams)</label>
+            <div class="input-wrap">
+              <input type="number" id="oldWeight" class="has-suffix" value="10" min="0" step="0.01" inputmode="decimal" />
+              <span class="input-suffix">grams</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="section-label" for="oldPuritySelect">2. Old Gold Purity</label>
+            <select id="oldPuritySelect">
+              <option value="91.6" selected>22K — 91.6% (Standard Hallmark)</option>
+              <option value="75">18K — 75.0%</option>
+              <option value="99.9">24K — 99.9% (Coin / Bar)</option>
+              <option value="custom">Custom Purity (%)</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden" id="customPurityGroup">
+            <label class="section-label" for="customPurityVal">Enter Custom Purity (%)</label>
+            <div class="input-wrap">
+              <input type="number" id="customPurityVal" class="has-suffix" value="85" min="1" max="100" step="0.1" inputmode="decimal" />
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="section-label" for="meltingDeduction">3. Jeweler Melting / Exchange Deduction (%)</label>
+            <div class="input-wrap">
+              <input type="number" id="meltingDeduction" class="has-suffix" value="2" min="0" max="50" step="0.5" inputmode="decimal" />
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="toggle-row" for="applyNewBillToggle">
+              <div>
+                <div class="toggle-label-title">Apply against New Bill</div>
+                <div class="toggle-label-sub">Deduct exchange value from Tab 1 Grand Total (<span class="tabular" id="tab1TotalHint">₹1,34,856</span>)</div>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="applyNewBillToggle" checked />
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right: Exchange Output Card -->
+        <div class="receipt-card sticky-card">
+          <div class="receipt-header">
+            <h2 class="receipt-title">Old Gold Exchange Estimate</h2>
+            <span class="receipt-meta" id="exchangeMetaBadge">22K · 10g</span>
+          </div>
+
+          <div class="bill-line">
+            <span class="bill-line-label">
+              Estimated Old Gold Value
+              <span class="bill-line-sub tabular" id="exchangePureSub">9.16g pure 24K @ ₹12,753/g</span>
+            </span>
+            <span class="bill-line-val tabular" id="outGrossExchange">₹1,16,817</span>
+          </div>
+
+          <div class="bill-line">
+            <span class="bill-line-label">
+              Deduction Amount
+              <span class="bill-line-sub tabular" id="outDeductionSub">2% melting/wastage</span>
+            </span>
+            <span class="bill-line-val tabular" id="outDeductionVal">-₹2,336</span>
+          </div>
+
+          <div class="bill-total-box">
+            <div class="bill-total-row">
+              <span class="bill-total-label">Net Exchange Value</span>
+              <span class="bill-total-amount tabular" id="outNetExchange">₹1,14,481</span>
+            </div>
+          </div>
+
+          <!-- Applied Against New Bill Summary -->
+          <div class="net-exchange-box" id="appliedNewBillBox">
+            <div class="bill-line" style="padding: 3px 0; font-size: 0.84rem;">
+              <span class="bill-line-label">New Jewelry Bill (Tab 1)</span>
+              <span class="bill-line-val tabular" id="compareNewBill">₹1,34,856</span>
+            </div>
+            <div class="bill-line" style="padding: 3px 0; font-size: 0.84rem;">
+              <span class="bill-line-label">Less: Net Exchange Value</span>
+              <span class="bill-line-val tabular" id="compareExchangeVal">-₹1,14,481</span>
+            </div>
+            <hr class="bill-divider" style="margin: 8px 0;" />
+            <div class="net-exchange-row">
+              <span id="compareNetLabel">Final Net Payable to Jeweler</span>
+              <span class="net-exchange-amount tabular" id="compareNetVal">₹20,375</span>
+            </div>
+          </div>
+
+          <div class="actions-grid">
+            <button type="button" class="btn btn-whatsapp" id="btnWhatsappExchange">
+              Share Exchange Estimate on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEO FAQ ACCORDION
+         ====================================================================== -->
+    <section class="section-block">
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+      <p class="section-sub">Understand Indian gold &amp; silver jewelry billing, making charges, 3% GST, and BIS hallmarking.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>How do Indian jewelers calculate making charges?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body">
+            Indian jewelers charge making fees in one of two ways: either as a <strong>percentage of the metal value</strong> (typically 8% to 18% for machine-made or handcrafted 22K designs) or as a <strong>flat ₹ per gram</strong> (usually ₹450 to ₹1,200+ per gram). Always ask whether the quote is percentage-based or per-gram before finalizing your purchase.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>How is 3% GST applied on gold and silver jewelry in India?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body">
+            Retail purchases of gold and silver jewelry attract a flat <strong>3% GST</strong> (split equally into <strong>1.5% CGST</strong> and <strong>1.5% SGST</strong> for intra-state sales). This 3% tax is calculated on the entire taxable subtotal—which includes the base metal value, making charges, and any stone, wastage, or hallmarking charges.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>What is BIS Hallmarking (HUID) and how do I verify it?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body">
+            <strong>BIS Hallmarking</strong> certifies the purity of gold jewelry in India. Every hallmarked piece carries three marks: the BIS triangular logo, the purity grade (such as <strong>22K916</strong> or <strong>18K750</strong>), and a unique 6-character alphanumeric <strong>HUID (Hallmark Unique Identification)</strong> code. You can enter the HUID code in the official government <strong>BIS Care</strong> app to verify authenticity.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>How does old gold exchange work at Indian jewelers?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body">
+            When exchanging old gold jewelry, jewelers remove non-gold stones and test the metal's purity on a <strong>karatmeter</strong> (XRF machine). They convert the weight into its pure 24K gold equivalent, multiply it by the prevailing 24K rate, and apply a small melting/wastage deduction (typically 0% to 3%). The resulting net credit is deducted directly from your new jewelry bill.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Live rates are derived from international spot prices (XAU/XAG) + live USD/INR with an approximate 6% Indian import duty &amp; local bullion premium. Actual city showroom rates may vary.</p>
+      <p style="margin-top: 6px;">&copy; 2026 SonaBill · Transparent Indian Jewelry Billing</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Bill summary copied!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         State & Live/Default Rates
+         ====================================================================== */
+      const FALLBACK_RATES = {
+        gold24: 127530,
+        gold22: 116900,
+        gold18: 95650,
+        silver999: 1650,
+        silver925: 1526,
+        usdInr: 85.0
+      };
+
+      const METALS = {
+        gold22:    { name: 'Gold 22K',   short: 'Gold 22K (91.6%)',      isSilver: false },
+        gold24:    { name: 'Gold 24K',   short: 'Gold 24K (99.9%)',      isSilver: false },
+        gold18:    { name: 'Gold 18K',   short: 'Gold 18K (75.0%)',      isSilver: false },
+        silver999: { name: 'Silver 999', short: 'Silver 999 (Fine)',     isSilver: true  },
+        silver925: { name: 'Silver 925', short: 'Silver 925 (Sterling)', isSilver: true  }
+      };
+
+      const state = {
+        rates: { ...FALLBACK_RATES },
+        isLive: false,
+        metalId: 'gold22',
+        isRateManual: false,
+        makingMode: 'percent', // 'percent' | 'perGram'
+        newBillTotal: 0,
+        netExchangeValue: 0
+      };
+
+      /* ======================================================================
+         DOM References
+         ====================================================================== */
+      const el = {
+        statusBadge: document.getElementById('statusBadge'),
+        statusText: document.getElementById('statusText'),
+        btnRefreshRates: document.getElementById('btnRefreshRates'),
+        refreshIcon: document.getElementById('refreshIcon'),
+
+        stripGold24: document.getElementById('stripGold24'),
+        stripGold22: document.getElementById('stripGold22'),
+        stripGold18: document.getElementById('stripGold18'),
+        stripSilver999: document.getElementById('stripSilver999'),
+        stripUsdInr: document.getElementById('stripUsdInr'),
+
+        tabs: document.querySelectorAll('.tab-btn'),
+        panels: {
+          'new-bill': document.getElementById('tab-new-bill'),
+          'old-exchange': document.getElementById('tab-old-exchange')
+        },
+        purityPills: document.querySelectorAll('.purity-pill'),
+        rate10g: document.getElementById('rate10g'),
+        btnResetRate: document.getElementById('btnResetRate'),
+        ratePerGramDisplay: document.getElementById('ratePerGramDisplay'),
+        weightGrams: document.getElementById('weightGrams'),
+        weightChips: document.querySelectorAll('.chip-btn'),
+        makingModeBtns: document.querySelectorAll('#makingModeControl .seg-btn'),
+        makingValue: document.getElementById('makingValue'),
+        makingPrefix: document.getElementById('makingPrefix'),
+        makingSuffix: document.getElementById('makingSuffix'),
+        extraCharges: document.getElementById('extraCharges'),
+        gstSplitToggle: document.getElementById('gstSplitToggle'),
+
+        // Receipt outputs
+        receiptMetalBadge: document.getElementById('receiptMetalBadge'),
+        metalValueSub: document.getElementById('metalValueSub'),
+        outMetalValue: document.getElementById('outMetalValue'),
+        makingSub: document.getElementById('makingSub'),
+        outMakingValue: document.getElementById('outMakingValue'),
+        extraRow: document.getElementById('extraRow'),
+        outExtraValue: document.getElementById('outExtraValue'),
+        outSubtotal: document.getElementById('outSubtotal'),
+        gstSplitSub: document.getElementById('gstSplitSub'),
+        outGstValue: document.getElementById('outGstValue'),
+        outGrandTotal: document.getElementById('outGrandTotal'),
+        outEffectiveRate: document.getElementById('outEffectiveRate'),
+
+        // Tab 2 inputs & outputs
+        oldWeight: document.getElementById('oldWeight'),
+        oldPuritySelect: document.getElementById('oldPuritySelect'),
+        customPurityGroup: document.getElementById('customPurityGroup'),
+        customPurityVal: document.getElementById('customPurityVal'),
+        meltingDeduction: document.getElementById('meltingDeduction'),
+        applyNewBillToggle: document.getElementById('applyNewBillToggle'),
+        tab1TotalHint: document.getElementById('tab1TotalHint'),
+
+        exchangeMetaBadge: document.getElementById('exchangeMetaBadge'),
+        exchangePureSub: document.getElementById('exchangePureSub'),
+        outGrossExchange: document.getElementById('outGrossExchange'),
+        outDeductionSub: document.getElementById('outDeductionSub'),
+        outDeductionVal: document.getElementById('outDeductionVal'),
+        outNetExchange: document.getElementById('outNetExchange'),
+        appliedNewBillBox: document.getElementById('appliedNewBillBox'),
+        compareNewBill: document.getElementById('compareNewBill'),
+        compareExchangeVal: document.getElementById('compareExchangeVal'),
+        compareNetLabel: document.getElementById('compareNetLabel'),
+        compareNetVal: document.getElementById('compareNetVal'),
+
+        btnWhatsappBill: document.getElementById('btnWhatsappBill'),
+        btnCopyBill: document.getElementById('btnCopyBill'),
+        btnWhatsappExchange: document.getElementById('btnWhatsappExchange'),
+        toast: document.getElementById('toast')
+      };
+
+      /* ======================================================================
+         Helpers
+         ====================================================================== */
+      function parseNum(inputEl) {
+        const val = parseFloat(inputEl.value);
+        return isNaN(val) || val < 0 ? 0 : val;
+      }
+
+      function formatINR(amount) {
+        return '₹' + Math.round(amount).toLocaleString('en-IN');
+      }
+
+      function formatINRDecimal(amount) {
+        return '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2400);
+      }
+
+      function formatTimeNow() {
+        return new Date().toLocaleTimeString('en-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      /* ======================================================================
+         Live Rate Fetcher (No API Key Required)
+         ====================================================================== */
+      function updateRateStripUI() {
+        el.stripGold24.textContent = formatINR(state.rates.gold24);
+        el.stripGold22.textContent = formatINR(state.rates.gold22);
+        el.stripGold18.textContent = formatINR(state.rates.gold18);
+        el.stripSilver999.textContent = formatINR(state.rates.silver999);
+        el.stripUsdInr.textContent = '₹' + state.rates.usdInr.toFixed(2);
+      }
+
+      async function fetchLiveRates(isManualClick = false) {
+        el.btnRefreshRates.disabled = true;
+        el.refreshIcon.classList.add('spin');
+
+        try {
+          const [goldRes, silverRes, fxRes] = await Promise.all([
+            fetch('https://api.gold-api.com/price/XAU'),
+            fetch('https://api.gold-api.com/price/XAG'),
+            fetch('https://open.er-api.com/v6/latest/USD')
+          ]);
+
+          if (!goldRes.ok || !silverRes.ok || !fxRes.ok) {
+            throw new Error('One or more rate APIs returned an error');
+          }
+
+          const [goldData, silverData, fxData] = await Promise.all([
+            goldRes.json(),
+            silverRes.json(),
+            fxRes.json()
+          ]);
+
+          const usdToInr = fxData && fxData.rates && fxData.rates.INR;
+          const goldUsd = goldData && goldData.price;
+          const silverUsd = silverData && silverData.price;
+
+          if (!usdToInr || !goldUsd || !silverUsd) {
+            throw new Error('Incomplete rate payload');
+          }
+
+          // Convert USD per troy ounce to INR per 10g with ~6% Indian import duty & premium
+          const gold24 = Math.round((goldUsd / 31.1035) * 10 * usdToInr * 1.06);
+          const gold22 = Math.round(gold24 * 0.916);
+          const gold18 = Math.round(gold24 * 0.75);
+          const silver999 = Math.round((silverUsd / 31.1035) * 10 * usdToInr * 1.06);
+          const silver925 = Math.round(silver999 * 0.925);
+
+          state.rates = { gold24, gold22, gold18, silver999, silver925, usdInr: usdToInr };
+          state.isLive = true;
+
+          el.statusBadge.classList.remove('offline');
+          el.statusBadge.classList.add('live');
+          el.statusText.textContent = `Live Rate Updated • ${formatTimeNow()}`;
+
+          updateRateStripUI();
+
+          // Update input box if not manually edited (or if user clicked Refresh)
+          if (!state.isRateManual || isManualClick) {
+            state.isRateManual = false;
+            el.btnResetRate.classList.add('hidden');
+            el.rate10g.value = state.rates[state.metalId];
+          }
+
+          calculateNewBill();
+          calculateOldExchange();
+
+          if (isManualClick) {
+            showToast('Live Gold & Silver rates updated!');
+          }
+        } catch (err) {
+          console.error('Live rate fetch failed, using fallback defaults:', err);
+          state.isLive = false;
+          el.statusBadge.classList.remove('live');
+          el.statusBadge.classList.add('offline');
+          el.statusText.textContent = 'Offline Default Rates';
+          updateRateStripUI();
+          if (isManualClick) {
+            showToast('Could not reach live API. Using default rates.');
+          }
+        } finally {
+          el.btnRefreshRates.disabled = false;
+          el.refreshIcon.classList.remove('spin');
+        }
+      }
+
+      /* ======================================================================
+         Tab 1: New Jewelry Bill Calculation
+         ====================================================================== */
+      function calculateNewBill() {
+        const metal = METALS[state.metalId];
+        const rate10g = parseNum(el.rate10g);
+        const ratePerGram = rate10g / 10;
+        const weight = parseNum(el.weightGrams);
+        const makingInput = parseNum(el.makingValue);
+        const extra = parseNum(el.extraCharges);
+
+        el.ratePerGramDisplay.textContent = formatINRDecimal(ratePerGram) + ' / g';
+
+        const metalValue = weight * ratePerGram;
+        let makingCharges = 0;
+        let makingLabel = '';
+
+        if (state.makingMode === 'percent') {
+          makingCharges = metalValue * (makingInput / 100);
+          makingLabel = `${makingInput}% of metal value`;
+        } else {
+          makingCharges = weight * makingInput;
+          makingLabel = `${formatINRDecimal(makingInput)}/g × ${weight}g`;
+        }
+
+        const subtotal = metalValue + makingCharges + extra;
+        const gstTotal = subtotal * 0.03;
+        const halfGst = gstTotal / 2;
+        const grandTotal = subtotal + gstTotal;
+        const effectivePerGram = weight > 0 ? grandTotal / weight : 0;
+
+        state.newBillTotal = grandTotal;
+
+        el.receiptMetalBadge.textContent = `${metal.name} · ${weight}g`;
+        el.metalValueSub.textContent = `${weight}g × ${formatINRDecimal(ratePerGram)}/g`;
+        el.outMetalValue.textContent = formatINR(metalValue);
+        el.makingSub.textContent = makingLabel;
+        el.outMakingValue.textContent = formatINR(makingCharges);
+
+        if (extra > 0) {
+          el.extraRow.classList.remove('hidden');
+          el.outExtraValue.textContent = formatINR(extra);
+        } else {
+          el.extraRow.classList.add('hidden');
+        }
+
+        el.outSubtotal.textContent = formatINR(subtotal);
+        el.outGstValue.textContent = formatINR(gstTotal);
+
+        if (el.gstSplitToggle.checked) {
+          el.gstSplitSub.classList.remove('hidden');
+          el.gstSplitSub.textContent = `1.5% CGST (${formatINR(halfGst)}) + 1.5% SGST (${formatINR(halfGst)})`;
+        } else {
+          el.gstSplitSub.classList.add('hidden');
+        }
+
+        el.outGrandTotal.textContent = formatINR(grandTotal);
+        el.outEffectiveRate.textContent = `Effective Rate: ${formatINR(effectivePerGram)} / gram`;
+
+        // Sync Tab 2 comparison
+        el.tab1TotalHint.textContent = formatINR(grandTotal);
+        updateExchangeComparison();
+      }
+
+      /* ======================================================================
+         Tab 2: Old Gold Exchange Calculation
+         ====================================================================== */
+      function calculateOldExchange() {
+        const oldWt = parseNum(el.oldWeight);
+        const purityPct = el.oldPuritySelect.value === 'custom'
+          ? Math.min(100, parseNum(el.customPurityVal))
+          : parseFloat(el.oldPuritySelect.value);
+        const deductionPct = Math.min(100, parseNum(el.meltingDeduction));
+        const rate24kPerGram = state.rates.gold24 / 10;
+
+        const pure24kWeight = oldWt * (purityPct / 100);
+        const grossValue = pure24kWeight * rate24kPerGram;
+        const deductionAmt = grossValue * (deductionPct / 100);
+        const netExchange = Math.max(0, grossValue - deductionAmt);
+
+        state.netExchangeValue = netExchange;
+
+        const purityLabel = el.oldPuritySelect.value === 'custom'
+          ? `${purityPct}%`
+          : el.oldPuritySelect.options[el.oldPuritySelect.selectedIndex].text.split(' ')[0];
+
+        el.exchangeMetaBadge.textContent = `${purityLabel} · ${oldWt}g`;
+        el.exchangePureSub.textContent = `${pure24kWeight.toFixed(2)}g pure 24K @ ${formatINRDecimal(rate24kPerGram)}/g`;
+        el.outGrossExchange.textContent = formatINR(grossValue);
+        el.outDeductionSub.textContent = `${deductionPct}% melting/wastage`;
+        el.outDeductionVal.textContent = '-' + formatINR(deductionAmt);
+        el.outNetExchange.textContent = formatINR(netExchange);
+
+        updateExchangeComparison();
+      }
+
+      function updateExchangeComparison() {
+        const showApplied = el.applyNewBillToggle.checked;
+        el.appliedNewBillBox.classList.toggle('hidden', !showApplied);
+        if (!showApplied) return;
+
+        const bill = state.newBillTotal;
+        const credit = state.netExchangeValue;
+        const diff = bill - credit;
+
+        el.compareNewBill.textContent = formatINR(bill);
+        el.compareExchangeVal.textContent = '-' + formatINR(credit);
+
+        if (diff >= 0) {
+          el.compareNetLabel.textContent = 'Final Net Payable to Jeweler';
+          el.compareNetVal.textContent = formatINR(diff);
+        } else {
+          el.compareNetLabel.textContent = 'Net Refund / Balance Credit';
+          el.compareNetVal.textContent = formatINR(Math.abs(diff));
+        }
+      }
+
+      /* ======================================================================
+         Share & Copy Helpers
+         ====================================================================== */
+      function buildBillSummaryText() {
+        const metal = METALS[state.metalId];
+        const weight = parseNum(el.weightGrams);
+        const lines = [
+          `*SonaBill — Jewelry Bill Estimate*`,
+          `Metal: ${metal.short}`,
+          `Weight: ${weight}g`,
+          `Rate: ${el.ratePerGramDisplay.textContent}`,
+          `--------------------------`,
+          `Base Metal Value: ${el.outMetalValue.textContent}`,
+          `Making Charges (${el.makingSub.textContent}): ${el.outMakingValue.textContent}`
+        ];
+
+        if (parseNum(el.extraCharges) > 0) {
+          lines.push(`Stone/Extra Charges: ${el.outExtraValue.textContent}`);
+        }
+        lines.push(`Subtotal: ${el.outSubtotal.textContent}`);
+        lines.push(`GST (3%): ${el.outGstValue.textContent} (${el.gstSplitSub.textContent})`);
+        lines.push(`*Grand Total Payable: ${el.outGrandTotal.textContent}*`);
+        lines.push(`(${el.outEffectiveRate.textContent})`);
+
+        return lines.join('\n');
+      }
+
+      function buildExchangeSummaryText() {
+        const lines = [
+          `*SonaBill — Old Gold Exchange Estimate*`,
+          `Old Jewelry: ${el.exchangeMetaBadge.textContent}`,
+          `Estimated Value: ${el.outGrossExchange.textContent}`,
+          `Deduction (${el.outDeductionSub.textContent}): ${el.outDeductionVal.textContent}`,
+          `*Net Exchange Value: ${el.outNetExchange.textContent}*`
+        ];
+
+        if (el.applyNewBillToggle.checked) {
+          lines.push(`--------------------------`);
+          lines.push(`New Jewelry Bill: ${el.compareNewBill.textContent}`);
+          lines.push(`*${el.compareNetLabel.textContent}: ${el.compareNetVal.textContent}*`);
+        }
+        return lines.join('\n');
+      }
+
+      function copyToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Bill summary copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy. Please try again.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ======================================================================
+         Event Listeners
+         ====================================================================== */
+      el.btnRefreshRates.addEventListener('click', () => fetchLiveRates(true));
+
+      // Tabs
+      el.tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          el.tabs.forEach(t => {
+            t.classList.toggle('active', t === btn);
+            t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+          });
+          Object.keys(el.panels).forEach(key => {
+            el.panels[key].classList.toggle('active', key === target);
+          });
+        });
+      });
+
+      // Purity Pills
+      el.purityPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const id = pill.dataset.id;
+          state.metalId = id;
+          state.isRateManual = false;
+          el.btnResetRate.classList.add('hidden');
+
+          el.purityPills.forEach(p => p.classList.toggle('active', p === pill));
+          el.rate10g.value = state.rates[id];
+          document.body.classList.toggle('theme-silver', METALS[id].isSilver);
+          calculateNewBill();
+        });
+      });
+
+      // Manual Rate Edit & Reset
+      el.rate10g.addEventListener('input', () => {
+        const current = parseNum(el.rate10g);
+        state.isRateManual = current !== state.rates[state.metalId];
+        el.btnResetRate.classList.toggle('hidden', !state.isRateManual);
+        calculateNewBill();
+      });
+
+      el.btnResetRate.addEventListener('click', () => {
+        state.isRateManual = false;
+        el.rate10g.value = state.rates[state.metalId];
+        el.btnResetRate.classList.add('hidden');
+        calculateNewBill();
+      });
+
+      // Weight Quick Chips
+      el.weightChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          el.weightGrams.value = chip.dataset.weight;
+          calculateNewBill();
+        });
+      });
+
+      // Making Charges Toggle
+      el.makingModeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          state.makingMode = mode;
+          el.makingModeBtns.forEach(b => b.classList.toggle('active', b === btn));
+
+          if (mode === 'percent') {
+            el.makingPrefix.classList.add('hidden');
+            el.makingSuffix.textContent = '%';
+            el.makingValue.classList.remove('has-prefix');
+            el.makingValue.value = 12;
+          } else {
+            el.makingPrefix.classList.remove('hidden');
+            el.makingSuffix.textContent = '/g';
+            el.makingValue.classList.add('has-prefix');
+            el.makingValue.value = 650;
+          }
+          calculateNewBill();
+        });
+      });
+
+      // Live Input Listeners — Tab 1
+      [el.weightGrams, el.makingValue, el.extraCharges].forEach(inp => {
+        inp.addEventListener('input', calculateNewBill);
+      });
+      el.gstSplitToggle.addEventListener('change', calculateNewBill);
+
+      // Live Input Listeners — Tab 2
+      el.oldPuritySelect.addEventListener('change', () => {
+        el.customPurityGroup.classList.toggle('hidden', el.oldPuritySelect.value !== 'custom');
+        calculateOldExchange();
+      });
+      [el.oldWeight, el.customPurityVal, el.meltingDeduction].forEach(inp => {
+        inp.addEventListener('input', calculateOldExchange);
+      });
+      el.applyNewBillToggle.addEventListener('change', updateExchangeComparison);
+
+      // Action Buttons
+      el.btnWhatsappBill.addEventListener('click', () => {
+        window.open('https://wa.me/?text=' + encodeURIComponent(buildBillSummaryText()), '_blank', 'noopener,noreferrer');
+      });
+
+      el.btnCopyBill.addEventListener('click', () => {
+        copyToClipboard(buildBillSummaryText());
+      });
+
+      el.btnWhatsappExchange.addEventListener('click', () => {
+        window.open('https://wa.me/?text=' + encodeURIComponent(buildExchangeSummaryText()), '_blank', 'noopener,noreferrer');
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      // Initial Render + Live Fetch
+      updateRateStripUI();
+      calculateNewBill();
+      calculateOldExchange();
+      fetchLiveRates(false);
+    })();
+  </script>
+</body>
+</html>
